@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 1.2 — Landauer's Principle &amp; Information Erasure · QAG Nexus</title>
+<link rel="stylesheet" href="../nexus.css">
+<style>
+.slo { background:rgba(34,211,238,0.06); border:1px solid rgba(34,211,238,0.25); border-radius:0.9rem; padding:1.1rem 1.3rem; margin:1.2rem 0; font-size:0.93rem; }
+.slo b { color:var(--cyan); }
+.locked { border:1px solid rgba(251,191,36,0.4); background:rgba(251,191,36,0.05); border-radius:1rem; padding:2rem; text-align:center; margin:2rem 0; }
+.code { background:#070b16; border:1px solid var(--line); border-radius:0.9rem; padding:1.2rem; overflow-x:auto; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.8rem; line-height:1.55; color:#a5b4fc; margin:1.2rem 0; white-space:pre; }
+.lesson-nav { display:flex; justify-content:space-between; gap:1rem; margin:3rem 0 1rem; flex-wrap:wrap; }
+</style>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta name="theme-color" content="#05070f">
+<meta property="og:title" content="Lesson 1.2 — Landauer's Principle &amp; Information Erasure · QAG Nexus">
+<meta property="og:description" content="">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://qag-nexus.vercel.app/lessons/12.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Lesson 1.2 — Landauer's Principle &amp; Information Erasure · QAG Nexus">
+<meta name="twitter:description" content="">
+</head>
+<body>
+<script src="../nav.js"></script>
+
+<header class="hero wrap" style="padding-bottom:1rem">
+  <span class="eyebrow">Module 1 · Lesson 1.2 · <span class="pill soon">RESEARCHER</span></span>
+  <h1>Landauer's principle &amp; <span class="grad">information erasure.</span></h1>
+</header>
+
+<main class="wrap">
+  <div class="slo"><b>Student learning outcome.</b> State and derive Landauer's bound, close the Szilard-engine cycle with full entropy accounting, and numerically simulate bit erasure to watch dissipated heat approach k_B T ln 2.</div>
+
+  <div class="chapter">
+    <div class="num">The empirical conflict</div>
+    <p>Every computation eventually forgets. Registers are overwritten, caches flushed, memories reset — and physics charges for every act of forgetting. Landauer's principle sets the minimum price: k_B T ln 2 of heat per erased bit. It exorcised Maxwell's demon, founded the thermodynamics of information, and now sits underneath every claim about quantum engines, Maxwell-demon refrigerators, and reversible computing.</p>
+  </div>
+
+  <div class="chapter">
+    <div class="num">Section 1 · The consensus model</div>
+    <h2>Information is physical: the erasure bound</h2>
+    <p>Maxwell's demon threatened the second law for over a century: a microscopic gatekeeper sorts fast molecules from slow ones and apparently creates a temperature difference for free. The resolution, completed by Rolf Landauer in 1961 and Charles Bennett in 1982, is that <b>information is physical</b>. Measurement can be done reversibly; what cannot be done for free is <b>erasure</b> — resetting a bit of memory to a standard state regardless of its previous value. Erasure compresses the memory's phase space by a factor of two, and the second law demands the environment's entropy grow by at least as much:</p>
+    <div class="eq">\[\Delta S_{env} \ge k_B \ln 2 \qquad Q_{erase} \ge k_B T \ln 2\]</div>
+    <p class="plain">At room temperature, k<sub>B</sub>T ln 2 ≈ 2.9 × 10<sup>−21</sup> J per bit — tiny, but nonzero, and it is a floor set by physics, not engineering. The demon's memory fills up; erasing it to run another cycle dumps at least this much heat, exactly compensating the entropy the demon removed.</p>
+    <p>The Szilard engine makes the bookkeeping concrete: a single molecule in a box, a partition inserted, a measurement of which side it is on, then isothermal expansion extracting W = k<sub>B</sub>T ln 2 of work. The cycle only closes when the one-bit measurement record is erased — at a cost of at least k<sub>B</sub>T ln 2. Landauer's bound has been measured directly: Bérut <i>et al.</i> (2012) erased a colloidal particle's bit in a double-well potential and confirmed the dissipated heat approaches k<sub>B</sub>T ln 2 in the slow, quasistatic limit; faster erasure dissipates more, never less.</p>
+    <p><b>Where it strains:</b> the bound is a quasistatic idealization. Finite-time erasure, quantum memories with coherence between logical states, and correlated or compressed data all complicate the accounting — quantum erasure can even exploit entanglement with a reference to reduce local heat dissipation, with the entropy bill appearing elsewhere. And practical computers dissipate roughly a billion times the Landauer floor per operation, so the bound is a distant horizon for engineering. The open question is what, physically, the entropy is being dumped <i>into</i> — a question Section 2 reframes.</p>
+  </div>
+
+  <div class="locked" data-lesson="12">
+    <span class="pill soon">RESEARCHER TIER</span>
+    <h2 style="margin:1rem 0 0.5rem">Sections 2–5 are inside</h2>
+    <p class="sub" style="margin-bottom:1.5rem">The QAG affinitic coherence framework applied to information erasure, the full mathematical derivation, the Python verification lab (stochastic bit erasure), falsifiable predictions, and the homework challenge.</p>
+    <a class="btn btn-primary" href="../research.html">Unlock with Researcher — $30/mo</a>
+  </div>
+  <div id="gated-content"></div>
+
+  <div class="lesson-nav">
+    <a class="btn btn-ghost" href="11.html">← 1.1 Quantum Heat Engines</a>
+    <a class="btn btn-ghost" href="13.html">1.3 Vacuum Energy Extraction →</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>QAG Nexus · Module 1 · Lesson 1.2</span>
+    <span><a href="../course.html">Course index</a> · <a href="../research.html">Researcher Tier</a></span>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script>window.NEXUS_SUPABASE={url:"https://klneswylibiihgdewznx.supabase.co",anonKey:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtsbmVzd3lsaWJpaWhnZGV3em54Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg0NjI1MzYsImV4cCI6MjEwNDAzODUzNn0.OSMPfRUwds0-ZtV1QsxolnqfcRyXzvFnTOl3EVIcD2s"};</script>
+<script type="module">import {mountGatedLesson} from "../js/nexus-auth.js"; mountGatedLesson("12");</script>
+</body>
+</html>

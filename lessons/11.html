@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 1.1 — Quantum Heat Engines · QAG Nexus</title>
+<link rel="stylesheet" href="../nexus.css">
+<style>
+.slo { background:rgba(34,211,238,0.06); border:1px solid rgba(34,211,238,0.25); border-radius:0.9rem; padding:1.1rem 1.3rem; margin:1.2rem 0; font-size:0.93rem; }
+.slo b { color:var(--cyan); }
+.locked { border:1px solid rgba(251,191,36,0.4); background:rgba(251,191,36,0.05); border-radius:1rem; padding:2rem; text-align:center; margin:2rem 0; }
+.code { background:#070b16; border:1px solid var(--line); border-radius:0.9rem; padding:1.2rem; overflow-x:auto; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.8rem; line-height:1.55; color:#a5b4fc; margin:1.2rem 0; white-space:pre; }
+.lesson-nav { display:flex; justify-content:space-between; gap:1rem; margin:3rem 0 1rem; flex-wrap:wrap; }
+</style>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta name="theme-color" content="#05070f">
+<meta property="og:title" content="Lesson 1.1 — Quantum Heat Engines · QAG Nexus">
+<meta property="og:description" content="">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://qag-nexus.vercel.app/lessons/11.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Lesson 1.1 — Quantum Heat Engines · QAG Nexus">
+<meta name="twitter:description" content="">
+</head>
+<body>
+<script src="../nav.js"></script>
+
+<header class="hero wrap" style="padding-bottom:1rem">
+  <span class="eyebrow">Module 1 · Lesson 1.1 · <span class="pill soon">RESEARCHER</span></span>
+  <h1>Quantum heat <span class="grad">engines.</span></h1>
+</header>
+
+<main class="wrap">
+  <div class="slo"><b>Student learning outcome.</b> Derive the efficiency and work output of a quantum Otto engine from first principles, state precisely where quantum coherence can and cannot help, and simulate the efficiency–power tradeoff yourself in Python.</div>
+
+  <div class="chapter">
+    <div class="num">The empirical conflict</div>
+    <p>Shrink a heat engine to a single atom and the classical rules start to bend — but do they break? Popular accounts promise engines that beat Carnot using entanglement and coherence. Careful experiments with trapped ions, single atoms, and superconducting qubits show something subtler and more interesting: the second law survives intact, yet coherence, quantum friction, and measurement back-action become first-order design variables.</p>
+  </div>
+
+  <div class="chapter">
+    <div class="num">Section 1 · The consensus model</div>
+    <h2>The quantum Otto cycle &amp; the Carnot bound</h2>
+    <p>A quantum heat engine is a cyclic machine whose working substance is a genuinely quantum system — a trapped ion, a superconducting qubit, a single atom in an optical trap — driven through a thermodynamic cycle by external control fields. The workhorse theoretical model is the <b>quantum Otto cycle</b>: two adiabatic strokes in which a level spacing (or trap frequency) is changed, alternating with two isochoric strokes in which the system thermalizes with hot and cold reservoirs. For a harmonic-oscillator working medium with trap frequencies ω<sub>h</sub> &gt; ω<sub>c</sub>, the efficiency is exact and simple:</p>
+    <div class="eq">\[\eta_{Otto} = 1 - \frac{\omega_c}{\omega_h} \qquad \eta \le \eta_{Carnot} = 1 - \frac{T_c}{T_h}\]</div>
+    <p class="plain">The second inequality is the second law: no cyclic engine, quantum or classical, beats Carnot efficiency between the same reservoirs. Net work per cycle is the difference between heat absorbed from the hot bath and heat dumped to the cold bath, W = Q<sub>h</sub> − |Q<sub>c</sub>|, with each heat set by the change in mean occupation number n̄ = 1/(e<sup>ħω/k<sub>B</sub>T</sup> − 1).</p>
+    <p>These are no longer paper machines. A single calcium ion has been run as an Otto engine with its motional mode as the working substance; a single atom in a tapered optical trap realized a Stirling-like cycle in 2016 (Rossnagel <i>et al.</i>); NMR and superconducting-qubit platforms have demonstrated Otto cycles and quantum refrigerators. Finite-time strokes generate <b>quantum friction</b> — excitations that cost work — so real engines trade efficiency against power (classical benchmark: Curzon–Ahlborn, η<sub>CA</sub> = 1 − √(T<sub>c</sub>/T<sub>h</sub>)).</p>
+    <p><b>Where it strains:</b> coherence and entanglement are genuine thermodynamic resources — they can raise power output and, in carefully designed cycles, let an engine operate where a classical one stalls — but every claimed "quantum advantage" must pay its accounting bill: state preparation, measurement, and feedback all carry Landauer costs (Lesson 1.2). The consensus picture treats the reservoirs and the vacuum as inert, structureless baths. Whether that assumption is exactly right is the question Section 2 takes up.</p>
+  </div>
+
+  <div class="locked" data-lesson="11">
+    <span class="pill soon">RESEARCHER TIER</span>
+    <h2 style="margin:1rem 0 0.5rem">Sections 2–5 are inside</h2>
+    <p class="sub" style="margin-bottom:1.5rem">The QAG affinitic coherence framework applied to quantum engines, the full mathematical derivation, the Python verification lab (Otto efficiency and power), falsifiable predictions, and the homework challenge.</p>
+    <a class="btn btn-primary" href="../research.html">Unlock with Researcher — $30/mo</a>
+  </div>
+  <div id="gated-content"></div>
+
+  <div class="lesson-nav">
+    <a class="btn btn-ghost" href="../course.html">← Course index</a>
+    <a class="btn btn-ghost" href="12.html">1.2 Landauer's Principle →</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>QAG Nexus · Module 1 · Lesson 1.1</span>
+    <span><a href="../course.html">Course index</a> · <a href="../research.html">Researcher Tier</a></span>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script>window.NEXUS_SUPABASE={url:"https://klneswylibiihgdewznx.supabase.co",anonKey:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtsbmVzd3lsaWJpaWhnZGV3em54Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg0NjI1MzYsImV4cCI6MjEwNDAzODUzNn0.OSMPfRUwds0-ZtV1QsxolnqfcRyXzvFnTOl3EVIcD2s"};</script>
+<script type="module">import {mountGatedLesson} from "../js/nexus-auth.js"; mountGatedLesson("11");</script>
+</body>
+</html>

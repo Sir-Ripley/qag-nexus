@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 2.3 — The Physics of Consciousness · QAG Nexus</title>
+<link rel="stylesheet" href="../nexus.css">
+<style>
+.slo { background:rgba(34,211,238,0.06); border:1px solid rgba(34,211,238,0.25); border-radius:0.9rem; padding:1.1rem 1.3rem; margin:1.2rem 0; font-size:0.93rem; }
+.slo b { color:var(--cyan); }
+.locked { border:1px solid rgba(251,191,36,0.4); background:rgba(251,191,36,0.05); border-radius:1rem; padding:2rem; text-align:center; margin:2rem 0; }
+.lesson-nav { display:flex; justify-content:space-between; gap:1rem; margin:3rem 0 1rem; flex-wrap:wrap; }
+</style>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta name="theme-color" content="#05070f">
+<meta property="og:title" content="Lesson 2.3 — The Physics of Consciousness · QAG Nexus">
+<meta property="og:description" content="">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://qag-nexus.vercel.app/lessons/23.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Lesson 2.3 — The Physics of Consciousness · QAG Nexus">
+<meta name="twitter:description" content="">
+</head>
+<body>
+<script src="../nav.js"></script>
+
+<header class="hero wrap" style="padding-bottom:1rem">
+  <span class="eyebrow">Module 2 · Lesson 2.3 · <span class="pill soon">RESEARCHER</span></span>
+  <h1>The physics of <span class="grad">consciousness.</span></h1>
+</header>
+
+<main class="wrap">
+  <div class="slo"><b>Student learning outcome.</b> Compare Integrated Information Theory's Φ against Orch-OR's gravitational collapse criterion, evaluate Tegmark's decoherence objection and the responses to it, and computationally explore the timescales each theory requires.</div>
+
+  <div class="chapter">
+    <div class="num">The empirical conflict</div>
+    <p>Every other lesson in this course asks how the universe behaves. This one asks why any of it is <i>experienced</i>. Neuroscience maps consciousness's correlates ever more precisely, but the step from mechanism to subjective experience — the hard problem — remains open. Physics enters when a theory claims that step is not just neural, but fundamental.</p>
+  </div>
+
+  <div class="chapter">
+    <div class="num">Section 1 · The consensus model</div>
+    <h2>Integrated information &amp; orchestrated objective reduction</h2>
+    <p>Two physics-flavoured theories dominate the scientific fringe of consciousness studies, and they could hardly differ more. <b>Integrated Information Theory</b> (IIT, Tononi) identifies consciousness with a system's capacity to integrate information: Φ measures how much the whole constrains its own past and future beyond its parts, computed by finding the partition that makes the least difference:</p>
+    <div class="eq">\[\Phi = \min_{\text{partition}} D\!\left(p(\text{whole})\,\|\,p(\text{parts})\right)\]</div>
+    <p class="plain">IIT is substrate-independent — anything with the right causal architecture has Φ &gt; 0 — but computing exact Φ is intractable beyond tiny systems, and critics note it assigns nonzero consciousness to some simple logic circuits.</p>
+    <p><b>Orchestrated Objective Reduction</b> (Orch-OR, Penrose &amp; Hameroff) goes the other way: consciousness is a specifically quantum-gravitational event. Superpositions of tubulin conformations in neuronal microtubules are claimed to persist until their gravitational self-energy difference reaches the threshold for objective reduction:</p>
+    <div class="eq">\[\tau \approx \frac{\hbar}{E_G}\qquad E_G \sim \frac{G m^2}{a}\]</div>
+    <p class="plain">with m the displaced mass and a the separation scale; Penrose's criterion sets the collapse time τ ≈ 25 ms for a conscious moment, requiring on the order of 10<sup>9</sup>–10<sup>10</sup> tubulins in superposition (estimates vary with geometry assumptions).</p>
+    <p><b>Where it strains:</b> in 2000 Max Tegmark computed decoherence times for microtubule superpositions in the warm brain at ~10<sup>−13</sup> s — ten orders of magnitude too fast for Orch-OR. Hameroff, Hagan and Tuszynski replied that Tegmark modeled the wrong superposition (charge separation vs. conformational states) and that actin gelation, ordered water, and screening could extend coherence to ~10<sup>−5</sup>–10<sup>−4</sup> s — still short of 25 ms; the dispute is unresolved, no experiment has shown functional microtubule coherence <i>in vivo</i>, and mainstream neuroscience needs no quantum gravity to explain anaesthesia, sleep, or lesions.</p>
+  </div>
+
+  <div class="locked" data-lesson="23">
+    <span class="pill soon">RESEARCHER TIER</span>
+    <h2 style="margin:1rem 0 0.5rem">Sections 2–5 are inside</h2>
+    <p class="sub" style="margin-bottom:1.5rem">The QAG affinitic coherence framework applied to consciousness, the full mathematical derivation, the Python verification lab (decoherence and collapse timescales, toy Φ), falsifiable predictions, and the homework challenge.</p>
+    <a class="btn btn-primary" href="../research.html">Unlock with Researcher — $30/mo</a>
+  </div>
+  <div id="gated-content"></div>
+
+  <div class="lesson-nav">
+    <a class="btn btn-ghost" href="22.html">← 2.2 Biophysics of Cellular Destruction</a>
+    <a class="btn btn-ghost" href="31.html">3.1 Emergent Gravity →</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>QAG Nexus · Module 2 · Lesson 2.3</span>
+    <span><a href="../course.html">Course index</a> · <a href="../research.html">Researcher Tier</a></span>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script>window.NEXUS_SUPABASE={url:"https://klneswylibiihgdewznx.supabase.co",anonKey:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtsbmVzd3lsaWJpaWhnZGV3em54Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg0NjI1MzYsImV4cCI6MjEwNDAzODUzNn0.OSMPfRUwds0-ZtV1QsxolnqfcRyXzvFnTOl3EVIcD2s"};</script>
+<script type="module">import {mountGatedLesson} from "../js/nexus-auth.js"; mountGatedLesson("23");</script>
+</body>
+</html>

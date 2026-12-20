@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 3.4 — Cross-Framework Validation: Clusters &amp; the Bullet Cluster · QAG Nexus</title>
+<link rel="stylesheet" href="../nexus.css">
+<style>
+.slo { background:rgba(34,211,238,0.06); border:1px solid rgba(34,211,238,0.25); border-radius:0.9rem; padding:1.1rem 1.3rem; margin:1.2rem 0; font-size:0.93rem; }
+.slo b { color:var(--cyan); }
+.code { background:#070b16; border:1px solid var(--line); border-radius:0.9rem; padding:1.2rem; overflow-x:auto; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.8rem; line-height:1.55; color:#a5b4fc; margin:1.2rem 0; white-space:pre; }
+.code { background:#070b16; border:1px solid var(--line); border-radius:0.9rem; padding:1.2rem; overflow-x:auto; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.8rem; line-height:1.55; color:#a5b4fc; margin:1.2rem 0; white-space:pre; }
+.locked { border:1px solid rgba(251,191,36,0.4); background:rgba(251,191,36,0.05); border-radius:1rem; padding:2rem; text-align:center; margin:2rem 0; }
+.lesson-nav { display:flex; justify-content:space-between; gap:1rem; margin:3rem 0 1rem; flex-wrap:wrap; }
+</style>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta name="theme-color" content="#05070f">
+<meta property="og:title" content="Lesson 3.4 — Cross-Framework Validation: Clusters & the Bullet Cluster · QAG Nexus">
+<meta property="og:description" content="">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://qag-nexus.vercel.app/lessons/34.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Lesson 3.4 — Cross-Framework Validation: Clusters & the Bullet Cluster · QAG Nexus">
+<meta name="twitter:description" content="">
+</head>
+<body>
+<script src="../nav.js"></script>
+
+<header class="hero wrap" style="padding-bottom:1rem">
+  <span class="eyebrow">Module 3 · Lesson 3.4 · <span class="pill soon">RESEARCHER</span></span>
+  <h1>Cross-framework validation: clusters <span class="grad">&amp; the Bullet Cluster.</span></h1>
+</header>
+
+<main class="wrap">
+  <div class="slo"><b>Student learning outcome.</b> Derive cluster masses two independent ways — X-ray hydrostatics and gravitational lensing — explain why merging clusters are the sharpest test any gravity framework faces, and evaluate GR, MOND, the Emergent Scalar Field (ESF), and QAG head-to-head on X-COP and eROSITA pressure profiles plus the lensing morphology of the real Clowe+06 Bullet Cluster map.</div>
+
+  <div class="chapter">
+    <div class="num">The empirical conflict</div>
+    <p>Galaxies are only the first courtroom. Galaxy clusters are the second — and harsher. In a rich cluster the baryons are mostly <i>hot intracluster gas</i> (roughly 10–13% of the total mass), with stars contributing only a few percent more. Yet the gas temperature, the galaxy velocity dispersions, and the gravitational lensing signal all demand a total gravitating mass roughly five to six times the baryonic mass. Whatever explains flat rotation curves must also explain clusters — at ten times the scale, in a regime where the baryons are diffuse plasma rather than a rotating disc.</p>
+    <p><b>The Bullet Cluster (1E 0657-56, z = 0.296)</b> sharpens this into a morphology test. A subcluster has punched through a larger cluster at several thousand km/s. The collisionless galaxies passed through; the gas collided, shocked (a bow shock at Mach ≈ 3), and lagged behind. Weak-lensing reconstruction (Clowe et al. 2006) shows the mass peaks sitting on the <i>galaxies</i>, offset from the X-ray gas that contains most of the baryons. Any theory in which gravity simply tracks baryonic mass density predicts the peaks in the wrong place.</p>
+  </div>
+
+  <div class="chapter">
+    <div class="num">Section 1 · The consensus model</div>
+    <h2>Hydrostatic mass, lensing mass &amp; the cluster discrepancy</h2>
+    <p>For a relaxed cluster, the hot gas sits in hydrostatic equilibrium: pressure gradient balances gravity. With gas density ρ<sub>gas</sub>(r) and temperature T(r) measured from X-ray spectra, the enclosed total mass follows directly:</p>
+    <div class="eq">\[M(<r) = -\frac{r^2}{G\,\rho_{gas}(r)}\frac{dP}{dr} = -\frac{k_B T(r)\,r}{G\,\mu m_p}\left(\frac{d\ln\rho_{gas}}{d\ln r} + \frac{d\ln T}{d\ln r}\right)\]</div>
+    <p class="plain">This is the workhorse behind the X-COP sample (12 nearby clusters with XMM-Newton + Planck pressure profiles) and the much larger eROSITA cluster catalogues. It assumes equilibrium and spherical symmetry — good assumptions for relaxed systems, poor ones mid-merger.</p>
+    <p>Gravitational lensing needs neither assumption. The convergence κ is the projected surface density in units of the critical density, and it maps <i>all</i> gravitating mass along the line of sight:</p>
+    <div class="eq">\[\kappa(\boldsymbol{\theta}) = \frac{\Sigma(\boldsymbol{\theta})}{\Sigma_{crit}}, \qquad \Sigma_{crit} = \frac{c^2}{4\pi G}\,\frac{D_s}{D_l D_{ls}}\]</div>
+    <p class="plain">In ΛCDM the discrepancy is a collisionless dark matter halo: it passes through the Bullet collision with the galaxies, so lensing peaks on galaxies while gas lags — the observed morphology falls out naturally. This is widely regarded as the strongest single evidence for particle dark matter.</p>
+    <p><b>Where it strains:</b> MOND, which fits galaxy rotation curves well, still under-predicts cluster masses by roughly a factor of two — the long-standing "cluster residual mass" problem. And ΛCDM's success here is purchased with the same undetected particle that direct-detection experiments keep failing to find (Lesson 3.2). The question this lesson puts to every framework — GR + dark matter, MOND, ESF, and QAG — is identical: <i>predict the pressure profile and the lensing map from the baryons, with your constants frozen before you look.</i></p>
+  </div>
+
+  <div class="locked" data-lesson="34">
+    <span class="pill soon">RESEARCHER TIER</span>
+    <h2 style="margin:1rem 0 0.5rem">Sections 2–5 are inside</h2>
+    <p class="sub" style="margin-bottom:1.5rem">The QAG cluster law and its lensing-morphology prediction, the X-COP + eROSITA cross-framework protocol (GR / MOND / ESF / QAG, constants frozen), the Python lab (hydrostatic mass profile + lensing-offset toy model), falsifiable predictions, and the homework challenge.</p>
+    <a class="btn btn-primary" href="../research.html">Unlock with Researcher — $30/mo</a>
+  </div>
+  <div id="gated-content"></div>
+
+  <div class="lesson-nav">
+    <a class="btn btn-ghost" href="33.html">← 3.3 Dark Energy</a>
+    <a class="btn btn-ghost" href="41.html">4.1 Quantum Infodynamics →</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>QAG Nexus · Module 3 · Lesson 3.4</span>
+    <span><a href="../course.html">Course index</a> · <a href="../research.html">Researcher Tier</a></span>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script>window.NEXUS_SUPABASE={url:"https://klneswylibiihgdewznx.supabase.co",anonKey:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtsbmVzd3lsaWJpaWhnZGV3em54Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg0NjI1MzYsImV4cCI6MjEwNDAzODUzNn0.OSMPfRUwds0-ZtV1QsxolnqfcRyXzvFnTOl3EVIcD2s"};</script>
+<script type="module">import {mountGatedLesson} from "../js/nexus-auth.js"; mountGatedLesson("34");</script>
+</body>
+</html>

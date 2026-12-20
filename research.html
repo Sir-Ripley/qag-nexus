@@ -51,16 +51,18 @@
           <li>Hosted telemetry endpoint for the Vessel</li>
           <li class="soon">Research community + methods workshops</li>
         </ul>
-        <a class="btn btn-primary" href="mailto:droiden.rr@gmail.com?subject=QAG%20Nexus%20Researcher%20Tier%20—%20notify%20me">Notify me at launch</a>
+        <button class="btn btn-primary" id="nexus-subscribe" type="button">Subscribe — $30/mo</button>
+        <p class="honest" id="nexus-checkout-msg" style="margin-top:0.6rem"></p>
+        <p class="honest">Not ready? <a href="mailto:droiden.rr@gmail.com?subject=QAG%20Nexus%20Researcher%20Tier%20—%20notify%20me">Join the notify list</a> · Already subscribed? <a href="#" id="nexus-portal">Manage billing</a></p>
       </div>
     </div>
-    <p class="honest">Marked ◷ = in build — everything else on this page is live, including the engine: hosted fits run the exact code behind the published SPARC v3.0 sweep, certified reproducible to the last digit. What remains is checkout, connecting tonight; founding researchers lock the $30 rate for life.</p>
+    <p class="honest">Marked ◷ = in build — everything else on this page is live, including the engine: hosted fits run the exact code behind the published SPARC v3.0 sweep, certified reproducible to the last digit. Checkout runs through Stripe; founding researchers lock the $30 rate for life. Cancel anytime from the billing portal.</p>
   </section>
 
 
   <section class="section">
     <h2>Your account</h2>
-    <p class="sub">Accounts are live now — create yours with a passwordless magic link. Checkout opens when payment processing lands; notify-list members lock the $30 founding rate for life.</p>
+    <p class="sub">Accounts are live now — create yours with a passwordless magic link, then subscribe above with the same email. Your tier unlocks automatically after checkout.</p>
     <div id="nexus-auth"></div>
   </section>
   <section class="section">
@@ -157,8 +159,20 @@
   </div>
 </footer>
 <script type="module">
-import { mountAuthWidget } from "./js/nexus-auth.js";
+import { mountAuthWidget, startCheckout, openBillingPortal } from "./js/nexus-auth.js";
 mountAuthWidget("nexus-auth");
+const msg = document.getElementById("nexus-checkout-msg");
+const params = new URLSearchParams(location.search);
+if (params.get("checkout") === "success") msg.textContent = "Payment received — welcome, Researcher. If lessons still show locked, give it a few seconds and refresh; the webhook is crediting your account.";
+if (params.get("checkout") === "cancelled") msg.textContent = "Checkout cancelled — no charge made. The free lesson stays free either way.";
+document.getElementById("nexus-subscribe").addEventListener("click", async () => {
+  msg.textContent = "Opening secure Stripe checkout…";
+  try { await startCheckout(); } catch (e) { msg.textContent = e.message; }
+});
+document.getElementById("nexus-portal").addEventListener("click", async (e) => {
+  e.preventDefault();
+  try { await openBillingPortal(); } catch (err) { msg.textContent = err.message; }
+});
 </script>
 </body>
 </html>

@@ -178,3 +178,56 @@ function escapeHtml(s) {
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
   }[c]));
 }
+
+/** Start Stripe Checkout for the Researcher tier (signed-in users). */
+export async function startCheckout() {
+  const session = await currentSession();
+  if (!session) throw new Error("Sign in first — checkout ties the subscription to your account.");
+  const res = await fetch("/api/checkout", {
+    method: "POST",
+    headers: { Authorization: "Bearer " + session.access_token },
+  });
+  const data = await res.json().catch(() => ({}));
+  if (res.status === 503) throw new Error("Checkout is not switched on yet — join the notify list and we'll email you at launch.");
+  if (res.status === 409) throw new Error("You're already a Researcher — your lessons are unlocked.");
+  if (!res.ok || !data.url) throw new Error(data.detail || "Checkout failed (" + res.status + ").");
+  window.location.href = data.url;
+}
+
+/** Open the Stripe Customer Portal (manage card / cancel). */
+export async function openBillingPortal() {
+  const session = await currentSession();
+  if (!session) throw new Error("Sign in first.");
+  const res = await fetch("/api/portal", {
+    method: "POST",
+    headers: { Authorization: "Bearer " + session.access_token },
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.url) throw new Error(data.detail || "No billing account yet — subscribe first.");
+  window.location.href = data.url;
+}
+
+/**
+ * On a researcher lesson preview page: if the signed-in user is a
+ * Researcher, fetch gated sections 2-5 and swap them in for the lock box.
+ */
+export async function mountGatedLesson(lessonId) {
+  const locked = document.querySelector(".locked[data-lesson='" + lessonId + "']");
+  const slot = document.getElementById("gated-content");
+  if (!locked || !slot) return;
+  let session = null;
+  try { session = await currentSession(); } catch (_) { return; }
+  if (!session) return; // preview + lock box stand
+  try {
+    const res = await fetch("/api/lesson?id=" + encodeURIComponent(lessonId), {
+      headers: { Authorization: "Bearer " + session.access_token },
+    });
+    if (!res.ok) return; // free tier or not configured: lock box stands
+    const content = await res.json();
+    if (content && content.html) {
+      slot.innerHTML = content.html;
+      locked.remove();
+      if (window.MathJax && window.MathJax.typesetPromise) window.MathJax.typesetPromise([slot]);
+    }
+  } catch (_) { /* network hiccup: preview stands */ }
+}

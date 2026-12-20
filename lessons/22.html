@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 2.2 — Biophysics of Cellular Destruction · QAG Nexus</title>
+<link rel="stylesheet" href="../nexus.css">
+<style>
+.slo { background:rgba(34,211,238,0.06); border:1px solid rgba(34,211,238,0.25); border-radius:0.9rem; padding:1.1rem 1.3rem; margin:1.2rem 0; font-size:0.93rem; }
+.slo b { color:var(--cyan); }
+.locked { border:1px solid rgba(251,191,36,0.4); background:rgba(251,191,36,0.05); border-radius:1rem; padding:2rem; text-align:center; margin:2rem 0; }
+.lesson-nav { display:flex; justify-content:space-between; gap:1rem; margin:3rem 0 1rem; flex-wrap:wrap; }
+</style>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta name="theme-color" content="#05070f">
+<meta property="og:title" content="Lesson 2.2 — Biophysics of Cellular Destruction · QAG Nexus">
+<meta property="og:description" content="">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://qag-nexus.vercel.app/lessons/22.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Lesson 2.2 — Biophysics of Cellular Destruction · QAG Nexus">
+<meta name="twitter:description" content="">
+</head>
+<body>
+<script src="../nav.js"></script>
+
+<header class="hero wrap" style="padding-bottom:1rem">
+  <span class="eyebrow">Module 2 · Lesson 2.2 · <span class="pill soon">RESEARCHER</span></span>
+  <h1>The biophysics of <span class="grad">cellular destruction.</span></h1>
+</header>
+
+<main class="wrap">
+  <div class="slo"><b>Student learning outcome.</b> Quantify radiation-induced DNA double-strand breaks as a function of dose and LET, explain why clustered damage defeats repair, and build a Monte Carlo model coupling Poisson break statistics to repair kinetics and the linear-quadratic survival curve.</div>
+
+  <div class="chapter">
+    <div class="num">The empirical conflict</div>
+    <p>A single gray of radiation deposits only about a millijoule per gram of tissue — a temperature rise of a quarter of a millikelvin — yet it can sterilize a cell culture. The energy is trivial; the <i>pattern</i> is everything. Where the ionization lands, how densely it clusters, and whether the cell's repair crews can keep up decide between a shrug and a death sentence.</p>
+  </div>
+
+  <div class="chapter">
+    <div class="num">Section 1 · The consensus model</div>
+    <h2>Track structure, clustered damage &amp; the linear-quadratic model</h2>
+    <p>Ionizing radiation destroys cells mainly by breaking DNA. Damage is <b>direct</b> (ionization of the DNA molecule itself) or <b>indirect</b> (ionization of surrounding water, producing hydroxyl radicals ·OH that diffuse a few nanometres and attack the backbone). The lethal lesion is the <b>double-strand break</b> (DSB): both strands severed within ~10 base pairs. A mammalian cell sustains ~35 DSBs per gray (low-LET), plus ~1000 single-strand breaks.</p>
+    <p>How densely energy is deposited matters as much as how much. <b>Linear energy transfer</b> (LET) measures it:</p>
+    <div class="eq">\[\mathrm{LET} = -\frac{dE}{dx}\qquad D = \frac{E_{\mathrm{dep}}}{m}\ \ [\mathrm{Gy} = \mathrm{J/kg}]\]</div>
+    <p class="plain">High-LET radiation (alpha particles, heavy ions) lays down dense ionization tracks, producing <b>clustered damage</b> — multiple lesions within one or two helical turns — that repair machinery handles poorly. Track-structure Monte Carlo codes (e.g. Geant4-DNA) simulate ionizations event-by-event to predict lesion spectra. Breaks per cell are approximately Poisson-distributed:</p>
+    <div class="eq">\[P(k;\,\lambda) = \frac{\lambda^k e^{-\lambda}}{k!}\qquad \lambda \approx 35\,D\ \ (D\ \text{in Gy, low-LET})\]</div>
+    <p class="plain">Cell survival is summarized by the linear-quadratic model, the workhorse of radiotherapy fractionation:</p>
+    <div class="eq">\[S(D) = e^{-(\alpha D + \beta D^2)}\]</div>
+    <p class="plain">The α term captures lethal damage from single tracks; β captures damage accumulated from two independent sublethal events. Repair runs via non-homologous end joining (fast, error-prone) and homologous recombination (slower, high-fidelity).</p>
+    <p><b>Where it strains:</b> the model is phenomenological — α and β are fitted per cell line, not derived. It struggles with low-dose hypersensitivity, bystander effects (unirradiated cells responding to signals from irradiated neighbours), and predicting which clustered lesions are truly irreparable. That gap is where the open questions live.</p>
+  </div>
+
+  <div class="locked" data-lesson="22">
+    <span class="pill soon">RESEARCHER TIER</span>
+    <h2 style="margin:1rem 0 0.5rem">Sections 2–5 are inside</h2>
+    <p class="sub" style="margin-bottom:1.5rem">The QAG affinitic coherence framework applied to damage and repair, the full mathematical derivation, the Python verification lab (Monte Carlo DSB and survival simulation), falsifiable predictions, and the homework challenge.</p>
+    <a class="btn btn-primary" href="../research.html">Unlock with Researcher — $30/mo</a>
+  </div>
+  <div id="gated-content"></div>
+
+  <div class="lesson-nav">
+    <a class="btn btn-ghost" href="21.html">← 2.1 Quantum Biology</a>
+    <a class="btn btn-ghost" href="23.html">2.3 The Physics of Consciousness →</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>QAG Nexus · Module 2 · Lesson 2.2</span>
+    <span><a href="../course.html">Course index</a> · <a href="../research.html">Researcher Tier</a></span>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script>window.NEXUS_SUPABASE={url:"https://klneswylibiihgdewznx.supabase.co",anonKey:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtsbmVzd3lsaWJpaWhnZGV3em54Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg0NjI1MzYsImV4cCI6MjEwNDAzODUzNn0.OSMPfRUwds0-ZtV1QsxolnqfcRyXzvFnTOl3EVIcD2s"};</script>
+<script type="module">import {mountGatedLesson} from "../js/nexus-auth.js"; mountGatedLesson("22");</script>
+</body>
+</html>

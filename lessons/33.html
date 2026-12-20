@@ -8,6 +8,7 @@
 <style>
 .slo { background:rgba(34,211,238,0.06); border:1px solid rgba(34,211,238,0.25); border-radius:0.9rem; padding:1.1rem 1.3rem; margin:1.2rem 0; font-size:0.93rem; }
 .slo b { color:var(--cyan); }
+.code { background:#070b16; border:1px solid var(--line); border-radius:0.9rem; padding:1.2rem; overflow-x:auto; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.8rem; line-height:1.55; color:#a5b4fc; margin:1.2rem 0; white-space:pre; }
 .locked { border:1px solid rgba(251,191,36,0.4); background:rgba(251,191,36,0.05); border-radius:1rem; padding:2rem; text-align:center; margin:2rem 0; }
 .lesson-nav { display:flex; justify-content:space-between; gap:1rem; margin:3rem 0 1rem; flex-wrap:wrap; }
 </style>
@@ -50,16 +51,18 @@
     <p class="plain"><b>Where it strains:</b> the static model needs extreme fine-tuning for why vacuum energy dominates only <i>now</i> (the coincidence problem), offers no mechanism for the Hubble tension, and is increasingly disfavored by DESI's evolving-dark-energy signal.</p>
   </div>
 
-  <div class="locked">
+  <div class="locked" data-lesson="33">
     <span class="pill soon">RESEARCHER TIER</span>
     <h2 style="margin:1rem 0 0.5rem">Sections 2–5 are inside</h2>
     <p class="sub" style="margin-bottom:1.5rem">The QAG tension-feedback &amp; dynamic dissonance framework (w<sub>a</sub> ≈ +0.22 ± 0.05), the full H(z) Python solver lab against live datasets, falsifiable predictions, and the homework challenge.</p>
     <a class="btn btn-primary" href="../research.html">Unlock with Researcher — $30/mo</a>
   </div>
 
+  <div id="gated-content"></div>
+
   <div class="lesson-nav">
     <a class="btn btn-ghost" href="32.html">← 3.2 Galactic Kinematics</a>
-    <a class="btn btn-ghost" href="41.html">4.1 Quantum Infodynamics →</a>
+    <a class="btn btn-ghost" href="34.html">3.4 Clusters &amp; the Bullet Cluster →</a>
   </div>
 </main>
 
@@ -70,5 +73,7 @@
   </div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script>window.NEXUS_SUPABASE={url:"https://klneswylibiihgdewznx.supabase.co",anonKey:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtsbmVzd3lsaWJpaWhnZGV3em54Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg0NjI1MzYsImV4cCI6MjEwNDAzODUzNn0.OSMPfRUwds0-ZtV1QsxolnqfcRyXzvFnTOl3EVIcD2s"};</script>
+<script type="module">import {mountGatedLesson} from "../js/nexus-auth.js"; mountGatedLesson("33");</script>
 </body>
 </html>

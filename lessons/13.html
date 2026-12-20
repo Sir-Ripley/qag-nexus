@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 1.3 — Vacuum Energy Extraction · QAG Nexus</title>
+<link rel="stylesheet" href="../nexus.css">
+<style>
+.slo { background:rgba(34,211,238,0.06); border:1px solid rgba(34,211,238,0.25); border-radius:0.9rem; padding:1.1rem 1.3rem; margin:1.2rem 0; font-size:0.93rem; }
+.slo b { color:var(--cyan); }
+.locked { border:1px solid rgba(251,191,36,0.4); background:rgba(251,191,36,0.05); border-radius:1rem; padding:2rem; text-align:center; margin:2rem 0; }
+.code { background:#070b16; border:1px solid var(--line); border-radius:0.9rem; padding:1.2rem; overflow-x:auto; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.8rem; line-height:1.55; color:#a5b4fc; margin:1.2rem 0; white-space:pre; }
+.lesson-nav { display:flex; justify-content:space-between; gap:1rem; margin:3rem 0 1rem; flex-wrap:wrap; }
+</style>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta name="theme-color" content="#05070f">
+<meta property="og:title" content="Lesson 1.3 — Vacuum Energy Extraction · QAG Nexus">
+<meta property="og:description" content="">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://qag-nexus.vercel.app/lessons/13.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Lesson 1.3 — Vacuum Energy Extraction · QAG Nexus">
+<meta name="twitter:description" content="">
+</head>
+<body>
+<script src="../nav.js"></script>
+
+<header class="hero wrap" style="padding-bottom:1rem">
+  <span class="eyebrow">Module 1 · Lesson 1.3 · <span class="pill soon">RESEARCHER</span></span>
+  <h1>Vacuum energy <span class="grad">extraction.</span></h1>
+</header>
+
+<main class="wrap">
+  <div class="slo"><b>Student learning outcome.</b> Compute Casimir forces and dynamical-Casimir photon production, state exactly why the consensus forbids net work from the vacuum, and evaluate what a structured-vacuum framework would have to predict to be taken seriously.</div>
+
+  <div class="chapter">
+    <div class="num">The empirical conflict</div>
+    <p>The vacuum pushes plates together, glows for accelerated observers, and — when its boundaries are shaken — emits real photons from nothing. It is natural to ask whether this restless ground state can be mined. The consensus answer is no, and the reasoning is airtight within its assumptions. But the same theory that forbids extraction also mispredicts the vacuum's energy density by 120 orders of magnitude, the worst prediction in science.</p>
+  </div>
+
+  <div class="chapter">
+    <div class="num">Section 1 · The consensus model</div>
+    <h2>Casimir, Unruh &amp; dynamical Casimir: what the vacuum actually gives</h2>
+    <p>Quantum field theory's vacuum is not nothing. Every field mode carries zero-point energy ½ħω, and the vacuum seethes with virtual fluctuations that have measurable consequences. Place two uncharged conducting plates a distance d apart and the allowed modes between them are restricted; the resulting <b>Casimir force</b> per unit area is attractive and precisely calculable:</p>
+    <div class="eq">\[\frac{F}{A} = -\frac{\pi^2 \hbar c}{240\, d^4}\]</div>
+    <p class="plain">At d = 1 μm this is about 1.3 × 10<sup>−3</sup> Pa — small, but measured to percent-level agreement since the late 1990s. The vacuum also responds to motion: an accelerated detector clicks as if bathed in thermal radiation at the <b>Unruh temperature</b> T = ħa/(2πck<sub>B</sub>), and a boundary whose effective position oscillates fast enough converts virtual photons into real ones — the <b>dynamical Casimir effect</b>, observed in 2011 by Wilson <i>et al.</i> using a superconducting circuit whose boundary condition was modulated at gigahertz rates.</p>
+    <p>Crucially, none of this is free energy. Separating Casimir plates against their attraction costs exactly the work the attraction returned. Dynamical Casimir photons are paid for by the drive that modulates the boundary. Unruh radiation is paid for by whatever accelerates the detector. The consensus position is firm: the vacuum is a ground state, and you cannot cyclically extract net work from a ground state — that is what "ground" means. Meanwhile the vacuum's absolute energy density is the deepest embarrassment in physics: summing zero-point modes to the Planck scale overshoots the observed cosmological constant by some 120 orders of magnitude.</p>
+    <p><b>Where it strains:</b> consensus QFT computes vacuum <i>differences</i> beautifully while failing catastrophically on the vacuum's absolute energy. A medium-like vacuum — structured, strainable, with a finite response — is precisely the kind of thing that could make the absolute value finite. That is the door Section 2 walks through, carefully.</p>
+  </div>
+
+  <div class="locked" data-lesson="13">
+    <span class="pill soon">RESEARCHER TIER</span>
+    <h2 style="margin:1rem 0 0.5rem">Sections 2–5 are inside</h2>
+    <p class="sub" style="margin-bottom:1.5rem">The QAG affinitic coherence framework applied to vacuum energy, the full mathematical derivation, the Python verification lab (Casimir force and energy scales), falsifiable predictions, and the homework challenge.</p>
+    <a class="btn btn-primary" href="../research.html">Unlock with Researcher — $30/mo</a>
+  </div>
+  <div id="gated-content"></div>
+
+  <div class="lesson-nav">
+    <a class="btn btn-ghost" href="12.html">← 1.2 Landauer's Principle</a>
+    <a class="btn btn-ghost" href="21.html">2.1 Next Module →</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>QAG Nexus · Module 1 · Lesson 1.3</span>
+    <span><a href="../course.html">Course index</a> · <a href="../research.html">Researcher Tier</a></span>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script>window.NEXUS_SUPABASE={url:"https://klneswylibiihgdewznx.supabase.co",anonKey:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtsbmVzd3lsaWJpaWhnZGV3em54Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg0NjI1MzYsImV4cCI6MjEwNDAzODUzNn0.OSMPfRUwds0-ZtV1QsxolnqfcRyXzvFnTOl3EVIcD2s"};</script>
+<script type="module">import {mountGatedLesson} from "../js/nexus-auth.js"; mountGatedLesson("13");</script>
+</body>
+</html>
